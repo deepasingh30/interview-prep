@@ -170,53 +170,104 @@ const QA_TOPICS = [
   {
     category: "Test Automation Frameworks", icon: "\u{1F527}",
     items: [
-      "Selenium WebDriver (Java) \u2014 architecture, waits, POM",
-      "Playwright / Cypress \u2014 modern alternatives",
-      "REST Assured / Karate \u2014 API automation",
-      "TestNG / JUnit 5 \u2014 annotations, data providers, parallel execution",
-      "Appium \u2014 mobile test automation basics",
+      "Selenium WebDriver (Java) \u2014 architecture, waits, POM, cross-browser",
+      "Playwright / Cypress \u2014 modern alternatives, auto-wait, tracing",
+      "REST Assured / Karate \u2014 API automation, schema validation, chaining",
+      "TestNG / JUnit 5 \u2014 annotations, data providers, parallel execution, suites",
+      "Appium \u2014 mobile test automation, iOS/Android, gestures, hybrid apps",
+      "BDD frameworks \u2014 Cucumber, Gherkin syntax, step definitions",
+      "Visual regression testing \u2014 Percy, Applitools Eyes",
     ],
   },
   {
     category: "CI/CD & DevOps", icon: "\u{1F680}",
     items: [
-      "Jenkins pipelines \u2014 Jenkinsfile, stages, parallel jobs",
-      "GitHub Actions / GitLab CI \u2014 YAML workflows",
-      "Docker \u2014 containerized test environments",
-      "Test reporting \u2014 Allure, ExtentReports",
-      "Git branching strategies & code review",
-    ],
-  },
-  {
-    category: "System Design for QA", icon: "\u{1F3D7}\uFE0F",
-    items: [
-      "Design a test automation framework from scratch",
-      "Design a CI/CD pipeline for microservices testing",
-      "Design a test data management system",
-      "Design a distributed test execution platform",
-      "API gateway testing strategy",
-      "Database testing & data validation at scale",
+      "Jenkins pipelines \u2014 Jenkinsfile, stages, parallel jobs, shared libraries",
+      "GitHub Actions / GitLab CI \u2014 YAML workflows, matrix builds",
+      "Docker \u2014 containerized test environments, Selenium Grid in Docker",
+      "Kubernetes basics \u2014 pods, services, test infra orchestration",
+      "Test reporting \u2014 Allure, ExtentReports, Slack/email integration",
+      "Git branching strategies \u2014 GitFlow, trunk-based, PR review process",
+      "Artifact management \u2014 Nexus, JFrog, test dependency management",
     ],
   },
   {
     category: "Testing Strategies", icon: "\u{1F3AF}",
     items: [
-      "Shift-left testing & quality gates",
-      "Contract testing (Pact)",
-      "Performance testing (JMeter / k6 / Gatling)",
-      "Security testing basics (OWASP Top 10)",
-      "Chaos engineering & resilience testing",
-      "A/B testing & feature flag strategies",
+      "Shift-left testing & quality gates at each pipeline stage",
+      "Contract testing (Pact) \u2014 consumer-driven contracts for microservices",
+      "Performance testing (JMeter / k6 / Gatling) \u2014 load, stress, spike",
+      "Security testing basics \u2014 OWASP Top 10, SAST/DAST tools, ZAP",
+      "Chaos engineering \u2014 resilience testing, fault injection, Gremlin/LitmusChaos",
+      "A/B testing & feature flag strategies \u2014 LaunchDarkly, Split.io",
+      "Data testing \u2014 ETL validation, data pipeline testing, Great Expectations",
+      "Accessibility testing \u2014 WCAG 2.1, axe-core, screen reader testing",
     ],
   },
   {
     category: "Behavioral & Leadership", icon: "\u{1F464}",
     items: [
       "Prepare 5-6 STAR stories (conflict, failure, leadership, impact)",
-      "Quality metrics you've driven (defect density, escape rate)",
-      "Mentoring / team building examples",
-      "Cross-team collaboration stories",
-      "Process improvement initiatives you led",
+      "Quality metrics you've driven (defect density, escape rate, MTTR)",
+      "Mentoring / team building \u2014 how you grew junior QAs",
+      "Cross-team collaboration \u2014 working with devs, PMs, DevOps",
+      "Process improvement initiatives \u2014 reduced release cycle, improved coverage",
+      "Handling pushback \u2014 when devs disagree on bug severity or test needs",
+      "Stakeholder communication \u2014 presenting quality reports to leadership",
+    ],
+  },
+];
+
+const SYSTEM_DESIGN_TOPICS = [
+  {
+    category: "Core Concepts (Learn First)", icon: "\u{1F4D0}",
+    items: [
+      "Scalability \u2014 horizontal vs vertical scaling, when to use each",
+      "Load Balancers \u2014 L4 vs L7, round-robin, sticky sessions, health checks",
+      "Caching \u2014 Redis, Memcached, CDN caching, cache invalidation strategies",
+      "Databases \u2014 SQL vs NoSQL, sharding, replication, read replicas, CAP theorem",
+      "Message Queues \u2014 Kafka, RabbitMQ, SQS, pub-sub vs point-to-point",
+      "API Design \u2014 REST vs GraphQL, rate limiting, pagination, versioning",
+      "Microservices \u2014 service discovery, circuit breaker, saga pattern",
+      "Networking \u2014 DNS, TCP/UDP, HTTP/HTTPS, WebSockets, gRPC basics",
+    ],
+  },
+  {
+    category: "QA-Specific System Design (Most Asked)", icon: "\u{1F3D7}\uFE0F",
+    items: [
+      "Design a test automation framework from scratch (layers, reporting, CI integration)",
+      "Design a CI/CD pipeline for microservices \u2014 parallel testing, environment management",
+      "Design a distributed test execution platform (like Selenium Grid at scale)",
+      "Design a test data management system \u2014 synthetic data, masking, on-demand provisioning",
+      "Design an API testing platform \u2014 contract testing, mock servers, schema validation",
+      "Design test monitoring & alerting \u2014 flaky test detection, test health dashboards",
+      "Design a performance testing infrastructure \u2014 load generation, metrics collection",
+      "Design log aggregation for test debugging \u2014 ELK stack, Grafana, correlation IDs",
+    ],
+  },
+  {
+    category: "Classic System Design Problems", icon: "\u{1F5FA}\uFE0F",
+    items: [
+      "Design URL shortener (TinyURL) \u2014 hashing, DB choice, analytics",
+      "Design a rate limiter \u2014 token bucket, sliding window, distributed rate limiting",
+      "Design a notification system \u2014 push, email, SMS, priority queues, retry logic",
+      "Design a chat application \u2014 WebSockets, message ordering, read receipts",
+      "Design a file storage system (like S3) \u2014 chunking, replication, metadata",
+      "Design a task scheduler (like cron at scale) \u2014 delayed queues, idempotency",
+      "Design an e-commerce order system \u2014 inventory, payments, state machines",
+      "Design a logging/monitoring system \u2014 ingestion, indexing, alerting, retention",
+    ],
+  },
+  {
+    category: "How to Answer SD Questions", icon: "\u{1F4AC}",
+    items: [
+      "Step 1: Clarify requirements \u2014 functional vs non-functional, scale, constraints",
+      "Step 2: High-level design \u2014 draw boxes, identify major components",
+      "Step 3: Deep dive \u2014 pick 2-3 components, discuss trade-offs in detail",
+      "Step 4: Address bottlenecks \u2014 single points of failure, scaling, monitoring",
+      "Always discuss: How would you TEST this system? (QA-specific angle)",
+      "Practice drawing diagrams on paper/whiteboard (not just thinking)",
+      "Learn to estimate \u2014 back-of-envelope calculations (QPS, storage, bandwidth)",
     ],
   },
 ];
@@ -344,6 +395,7 @@ function App() {
           {[
             { id: "plan", label: "\u{1F4CB} Weekly Plan" },
             { id: "topics", label: "\u{1F3AF} QA Topics" },
+            { id: "sysdesign", label: "\u{1F3D7}\uFE0F System Design" },
             { id: "companies", label: "\u{1F4B0} Target Companies" },
             { id: "progress", label: "\u{1F4CA} Progress" },
           ].map((t) => (
@@ -439,6 +491,44 @@ function App() {
                 })}
               </div>
             ))}
+          </div>
+        )}
+
+        {activeTab === "sysdesign" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ background: "linear-gradient(135deg,#0f172a,#1a0a2e)", border: "1px solid #7c3aed44", borderRadius: 10, padding: "14px 18px", fontSize: 13, color: "#c4b5fd", lineHeight: 1.6 }}>
+              {"\u{1F3D7}\uFE0F"} <strong>System Design is a make-or-break round</strong> for senior roles. You don't need to memorize solutions \u2014 learn the building blocks, then practice combining them. Always end with: "Here's how I'd test this system."
+            </div>
+            {SYSTEM_DESIGN_TOPICS.map((cat, ci) => (
+              <div key={ci} style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: 16 }}>
+                <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600 }}>{cat.icon} {cat.category}</h3>
+                {cat.items.map((item, ii) => {
+                  const key = `sd-${ci}-${ii}`;
+                  return (
+                    <div key={ii} onClick={() => toggleTopic(key)}
+                      style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "7px 4px", cursor: "pointer", borderRadius: 6 }}>
+                      <span style={{ width: 16, height: 16, borderRadius: 3, border: checkedTopics[key] ? "none" : "1.5px solid #475569", background: checkedTopics[key] ? "#7c3aed" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, color: "#fff", flexShrink: 0, marginTop: 2 }}>
+                        {checkedTopics[key] && "\u2713"}
+                      </span>
+                      <span style={{ fontSize: 13, color: checkedTopics[key] ? "#64748b" : "#cbd5e1", textDecoration: checkedTopics[key] ? "line-through" : "none", lineHeight: 1.4 }}>{item}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+            <div style={{ background: "#11131f", border: "1px solid #334155", borderRadius: 10, padding: "16px 18px" }}>
+              <h3 style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 700 }}>{"\u{1F4DA}"} Recommended Resources</h3>
+              <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 2 }}>
+                <div><strong style={{ color: "#60a5fa" }}>Free:</strong></div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} YouTube: Gaurav Sen, Tech Dummies, sudoCODE (Hindi)</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} GitHub: donnemartin/system-design-primer</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} Blog: highscalability.com, Martin Fowler's blog</div>
+                <div style={{ marginTop: 8 }}><strong style={{ color: "#a78bfa" }}>Paid (worth it):</strong></div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} Grokking System Design Interview (DesignGuru.io)</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} Alex Xu \u2014 System Design Interview Vol 1 & 2</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} ByteByteGo (Alex Xu's newsletter + videos)</div>
+              </div>
+            </div>
           </div>
         )}
 
