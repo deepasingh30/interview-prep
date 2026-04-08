@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Senior QA Engineer — 60-Day Battle Plan</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a0f; font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+const STORAGE_KEY = "qa-prep-dashboard-v1";
+
+const WEEKS = [
+  {
+    week: 1, title: "Foundations & Easy Wins",
+    focus: "Arrays, Strings, Searching basics",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "Selenium/Playwright framework design",
+    questions: [
+      { name: "Two Number Sum", cat: "Arrays", diff: "Easy", done: true },
+      { name: "Validate Subsequence", cat: "Arrays", diff: "Easy", done: true },
+      { name: "Sorted Squared Array", cat: "Arrays", diff: "Easy", done: true },
+      { name: "Tournament Winner", cat: "Arrays", diff: "Easy", done: true },
+      { name: "Non-Constructible Change", cat: "Arrays", diff: "Easy", done: true },
+      { name: "Palindrome Check", cat: "Strings", diff: "Easy", done: true },
+      { name: "Caesar Cipher Encryptor", cat: "Strings", diff: "Easy", done: true },
+      { name: "Binary Search", cat: "Searching", diff: "Easy", done: true },
+      { name: "Find Three Largest Numbers", cat: "Searching", diff: "Easy", done: true },
+      { name: "Bubble Sort", cat: "Sorting", diff: "Easy", done: true },
+    ],
+  },
+  {
+    week: 2, title: "Arrays Deep Dive & Linked Lists",
+    focus: "Medium arrays, linked list fundamentals",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "API testing (REST Assured / Postman)",
+    questions: [
+      { name: "Three Number Sum", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Smallest Difference", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Move Element To End", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Monotonic Array", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Spiral Traverse", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Longest Peak", cat: "Arrays", diff: "Medium", done: true },
+      { name: "Array Of Products", cat: "Arrays", diff: "Medium", done: false },
+      { name: "First Duplicate Value", cat: "Arrays", diff: "Medium", done: false },
+      { name: "Merge Overlapping Intervals", cat: "Arrays", diff: "Medium", done: false },
+      { name: "Remove Duplicates From Linked List", cat: "Linked Lists", diff: "Easy", done: true },
+    ],
+  },
+  {
+    week: 3, title: "Trees & Recursion",
+    focus: "BST, Binary Trees, basic recursion",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "CI/CD pipelines (Jenkins/GitHub Actions)",
+    questions: [
+      { name: "Find Closest Value In BST", cat: "BST", diff: "Easy", done: true },
+      { name: "Branch Sums", cat: "Binary Trees", diff: "Easy", done: true },
+      { name: "Node Depths", cat: "Binary Trees", diff: "Easy", done: true },
+      { name: "BST Construction", cat: "BST", diff: "Medium", done: true },
+      { name: "Validate BST", cat: "BST", diff: "Medium", done: true },
+      { name: "BST Traversal", cat: "BST", diff: "Medium", done: true },
+      { name: "Min Height BST", cat: "BST", diff: "Medium", done: true },
+      { name: "Invert Binary Tree", cat: "Binary Trees", diff: "Medium", done: true },
+      { name: "Binary Tree Diameter", cat: "Binary Trees", diff: "Medium", done: false },
+      { name: "Nth Fibonacci", cat: "Recursion", diff: "Easy", done: true },
+    ],
+  },
+  {
+    week: 4, title: "Stacks, More Trees & Graphs Intro",
+    focus: "Stack problems, tree traversals, graph basics",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "Test architecture & design patterns (POM, Factory)",
+    questions: [
+      { name: "Min Max Stack Construction", cat: "Stacks", diff: "Medium", done: false },
+      { name: "Balanced Brackets", cat: "Stacks", diff: "Medium", done: false },
+      { name: "Sunset Views", cat: "Stacks", diff: "Medium", done: false },
+      { name: "Next Greater Element", cat: "Stacks", diff: "Medium", done: false },
+      { name: "Height Balanced Binary Tree", cat: "Binary Trees", diff: "Medium", done: false },
+      { name: "Find Successor", cat: "Binary Trees", diff: "Medium", done: false },
+      { name: "Merge Binary Trees", cat: "Binary Trees", diff: "Medium", done: true },
+      { name: "Depth-First Search", cat: "Graphs", diff: "Easy", done: true },
+      { name: "Breadth-First Search", cat: "Graphs", diff: "Medium", done: false },
+      { name: "Product Sum", cat: "Recursion", diff: "Easy", done: true },
+    ],
+  },
+  {
+    week: 5, title: "Dynamic Programming & Greedy",
+    focus: "Core DP patterns, greedy strategies",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "System Design for QA (test infra at scale)",
+    questions: [
+      { name: "Max Subset Sum No Adjacent", cat: "DP", diff: "Medium", done: true },
+      { name: "Number Of Ways To Make Change", cat: "DP", diff: "Medium", done: true },
+      { name: "Min Number Of Coins For Change", cat: "DP", diff: "Medium", done: true },
+      { name: "Levenshtein Distance", cat: "DP", diff: "Medium", done: true },
+      { name: "Number Of Ways To Traverse Graph", cat: "DP", diff: "Medium", done: true },
+      { name: "Max Sum Increasing Subsequence", cat: "DP", diff: "Hard", done: true },
+      { name: "Longest Common Subsequence", cat: "DP", diff: "Hard", done: false },
+      { name: "Minimum Waiting Time", cat: "Greedy", diff: "Easy", done: true },
+      { name: "Class Photos", cat: "Greedy", diff: "Easy", done: true },
+      { name: "Tandem Bicycle", cat: "Greedy", diff: "Easy", done: true },
+    ],
+  },
+  {
+    week: 6, title: "Graphs, Sorting & Heaps",
+    focus: "Graph traversals, efficient sorting, heap basics",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "Performance & load testing (JMeter/k6/Gatling)",
+    questions: [
+      { name: "Cycle In Graph", cat: "Graphs", diff: "Medium", done: false },
+      { name: "River Sizes", cat: "Graphs", diff: "Medium", done: false },
+      { name: "Youngest Common Ancestor", cat: "Graphs", diff: "Medium", done: false },
+      { name: "Quick Sort", cat: "Sorting", diff: "Hard", done: false },
+      { name: "Merge Sort", cat: "Sorting", diff: "Hard", done: false },
+      { name: "Insertion Sort", cat: "Sorting", diff: "Easy", done: true },
+      { name: "Selection Sort", cat: "Sorting", diff: "Easy", done: true },
+      { name: "Min Heap Construction", cat: "Heaps", diff: "Medium", done: false },
+      { name: "Kadane's Algorithm", cat: "Famous Algo", diff: "Medium", done: true },
+      { name: "Knapsack Problem", cat: "DP", diff: "Hard", done: false },
+    ],
+  },
+  {
+    week: 7, title: "Strings, Linked Lists & Mixed",
+    focus: "Advanced strings, LL operations, pattern recognition",
+    dsaHours: "1h", otherHours: "30min",
+    otherFocus: "Behavioral prep (STAR stories, leadership scenarios)",
+    questions: [
+      { name: "Run-Length Encoding", cat: "Strings", diff: "Easy", done: true },
+      { name: "Common Characters", cat: "Strings", diff: "Easy", done: true },
+      { name: "Generate Document", cat: "Strings", diff: "Easy", done: true },
+      { name: "First Non-Repeating Character", cat: "Strings", diff: "Easy", done: true },
+      { name: "Longest Palindromic Substring", cat: "Strings", diff: "Medium", done: true },
+      { name: "Group Anagrams", cat: "Strings", diff: "Medium", done: true },
+      { name: "Reverse Words In String", cat: "Strings", diff: "Medium", done: false },
+      { name: "Linked List Construction", cat: "Linked Lists", diff: "Medium", done: false },
+      { name: "Remove Kth Node From End", cat: "Linked Lists", diff: "Medium", done: false },
+      { name: "Reverse Linked List", cat: "Linked Lists", diff: "Hard", done: false },
+    ],
+  },
+  {
+    week: 8, title: "Revision & Mock Interviews",
+    focus: "Redo weak areas, timed practice, mock rounds",
+    dsaHours: "45min", otherHours: "45min",
+    otherFocus: "Mock interviews + system design dry runs",
+    questions: [
+      { name: "Permutations", cat: "Recursion", diff: "Medium", done: true },
+      { name: "Powerset", cat: "Recursion", diff: "Medium", done: true },
+      { name: "Search In Sorted Matrix", cat: "Searching", diff: "Medium", done: false },
+      { name: "Shifted Binary Search", cat: "Searching", diff: "Hard", done: false },
+      { name: "Dijkstra's Algorithm", cat: "Famous Algo", diff: "Hard", done: false },
+      { name: "Topological Sort", cat: "Famous Algo", diff: "Hard", done: false },
+      { name: "Suffix Trie Construction", cat: "Tries", diff: "Medium", done: false },
+      { name: "Optimal Freelancing", cat: "Greedy", diff: "Medium", done: false },
+      { name: "Task Assignment", cat: "Greedy", diff: "Medium", done: false },
+      { name: "Zero Sum Subarray", cat: "Arrays", diff: "Medium", done: false },
+    ],
+  },
+];
+
+const QA_TOPICS = [
+  {
+    category: "Test Automation Frameworks", icon: "\u{1F527}",
+    items: [
+      "Selenium WebDriver (Java) \u2014 architecture, waits, POM",
+      "Playwright / Cypress \u2014 modern alternatives",
+      "REST Assured / Karate \u2014 API automation",
+      "TestNG / JUnit 5 \u2014 annotations, data providers, parallel execution",
+      "Appium \u2014 mobile test automation basics",
+    ],
+  },
+  {
+    category: "CI/CD & DevOps", icon: "\u{1F680}",
+    items: [
+      "Jenkins pipelines \u2014 Jenkinsfile, stages, parallel jobs",
+      "GitHub Actions / GitLab CI \u2014 YAML workflows",
+      "Docker \u2014 containerized test environments",
+      "Test reporting \u2014 Allure, ExtentReports",
+      "Git branching strategies & code review",
+    ],
+  },
+  {
+    category: "System Design for QA", icon: "\u{1F3D7}\uFE0F",
+    items: [
+      "Design a test automation framework from scratch",
+      "Design a CI/CD pipeline for microservices testing",
+      "Design a test data management system",
+      "Design a distributed test execution platform",
+      "API gateway testing strategy",
+      "Database testing & data validation at scale",
+    ],
+  },
+  {
+    category: "Testing Strategies", icon: "\u{1F3AF}",
+    items: [
+      "Shift-left testing & quality gates",
+      "Contract testing (Pact)",
+      "Performance testing (JMeter / k6 / Gatling)",
+      "Security testing basics (OWASP Top 10)",
+      "Chaos engineering & resilience testing",
+      "A/B testing & feature flag strategies",
+    ],
+  },
+  {
+    category: "Behavioral & Leadership", icon: "\u{1F464}",
+    items: [
+      "Prepare 5-6 STAR stories (conflict, failure, leadership, impact)",
+      "Quality metrics you've driven (defect density, escape rate)",
+      "Mentoring / team building examples",
+      "Cross-team collaboration stories",
+      "Process improvement initiatives you led",
+    ],
+  },
+];
+
+const TARGET_COMPANIES = [
+  { tier: "FAANG+", companies: "Google, Meta, Amazon, Apple, Microsoft, Netflix", salaryRange: "\u20B950-90 LPA", codingBar: "High" },
+  { tier: "Tier 1 Product", companies: "Uber, Atlassian, Stripe, Salesforce, Adobe", salaryRange: "\u20B940-70 LPA", codingBar: "Medium-High" },
+  { tier: "High-Growth", companies: "Razorpay, PhonePe, Swiggy, Zepto, Meesho", salaryRange: "\u20B930-55 LPA", codingBar: "Medium" },
+  { tier: "Enterprise", companies: "Maersk, Goldman Sachs, JP Morgan, ThoughtWorks", salaryRange: "\u20B930-50 LPA", codingBar: "Medium" },
+];
+
+const DIFF_COLORS = {
+  Easy: { bg: "#dcfce7", text: "#166534" },
+  Medium: { bg: "#fef3c7", text: "#92400e" },
+  Hard: { bg: "#fee2e2", text: "#991b1b" },
+};
+
+const CAT_COLORS = {
+  Arrays: "#3b82f6", Strings: "#8b5cf6", BST: "#10b981",
+  "Binary Trees": "#059669", DP: "#f59e0b", Graphs: "#ef4444",
+  Greedy: "#06b6d4", Heaps: "#ec4899", "Linked Lists": "#6366f1",
+  Recursion: "#d946ef", Searching: "#14b8a6", Sorting: "#f97316",
+  Stacks: "#84cc16", "Famous Algo": "#a855f7", Tries: "#0ea5e9",
+};
+
+function App() {
+  const [weeks, setWeeks] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.weeks) return parsed.weeks;
+      }
+    } catch (e) {}
+    return WEEKS;
+  });
+  const [activeTab, setActiveTab] = useState("plan");
+  const [expandedWeek, setExpandedWeek] = useState(1);
+  const [checkedTopics, setCheckedTopics] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.topics) return parsed.topics;
+      }
+    } catch (e) {}
+    return {};
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ weeks, topics: checkedTopics }));
+    } catch (e) {}
+  }, [weeks, checkedTopics]);
+
+  const totalQ = weeks.reduce((a, w) => a + w.questions.length, 0);
+  const doneQ = weeks.reduce((a, w) => a + w.questions.filter((q) => q.done).length, 0);
+  const pct = Math.round((doneQ / totalQ) * 100);
+
+  const toggleQuestion = useCallback((weekIdx, qIdx) => {
+    setWeeks((prev) =>
+      prev.map((w, wi) =>
+        wi !== weekIdx ? w : {
+          ...w,
+          questions: w.questions.map((q, qi) => qi === qIdx ? { ...q, done: !q.done } : q),
+        }
+      )
+    );
+  }, []);
+
+  const toggleTopic = (key) => setCheckedTopics((p) => ({ ...p, [key]: !p[key] }));
+
+  const catStats = {};
+  weeks.forEach((w) =>
+    w.questions.forEach((q) => {
+      if (!catStats[q.cat]) catStats[q.cat] = { total: 0, done: 0 };
+      catStats[q.cat].total++;
+      if (q.done) catStats[q.cat].done++;
+    })
+  );
+
+  return (
+    <div style={{ fontFamily: "'SF Mono','Fira Code','Consolas',monospace", background: "#0a0a0f", color: "#e2e8f0", minHeight: "100vh" }}>
+      {/* Header */}
+      <div style={{ background: "linear-gradient(135deg,#0f172a,#1e1b4b 50%,#0f172a)", borderBottom: "1px solid #1e293b", padding: "24px 20px 16px" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 4 }}>
+            <span style={{ fontSize: 28 }}>{"\u26A1"}</span>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, background: "linear-gradient(90deg,#60a5fa,#a78bfa,#f472b6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", letterSpacing: "-0.5px" }}>
+              Senior QA Engineer — 60-Day Battle Plan
+            </h1>
+          </div>
+          <p style={{ margin: "4px 0 0 40px", fontSize: 12, color: "#64748b", letterSpacing: "0.5px" }}>
+            JAVA \u2022 1-2 HRS/DAY \u2022 75 CURATED QUESTIONS + QA DOMAIN MASTERY
+          </p>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div style={{ background: "#0f1117", borderBottom: "1px solid #1e293b", padding: "16px 20px" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12 }}>
+          {[
+            { label: "SOLVED", value: `${doneQ}/${totalQ}`, sub: `${pct}%`, color: "#10b981" },
+            { label: "REMAINING", value: totalQ - doneQ, sub: "questions", color: "#f59e0b" },
+            { label: "WEEKS", value: "8", sub: "total plan", color: "#6366f1" },
+            { label: "TARGET", value: "\u20B940L+", sub: "CTC", color: "#f472b6" },
+          ].map((s) => (
+            <div key={s.label} style={{ background: "#161822", border: "1px solid #1e293b", borderRadius: 8, padding: "12px 14px", textAlign: "center" }}>
+              <div style={{ fontSize: 11, color: "#64748b", letterSpacing: "1px", marginBottom: 4 }}>{s.label}</div>
+              <div style={{ fontSize: 22, fontWeight: 700, color: s.color }}>{s.value}</div>
+              <div style={{ fontSize: 11, color: "#475569" }}>{s.sub}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ maxWidth: 900, margin: "12px auto 0" }}>
+          <div style={{ background: "#1e293b", borderRadius: 4, height: 6, overflow: "hidden" }}>
+            <div style={{ width: `${pct}%`, height: "100%", background: "linear-gradient(90deg,#10b981,#6366f1,#f472b6)", borderRadius: 4, transition: "width 0.5s" }} />
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div style={{ background: "#0d0d14", borderBottom: "1px solid #1e293b", padding: "0 20px" }}>
+        <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", gap: 0 }}>
+          {[
+            { id: "plan", label: "\u{1F4CB} Weekly Plan" },
+            { id: "topics", label: "\u{1F3AF} QA Topics" },
+            { id: "companies", label: "\u{1F4B0} Target Companies" },
+            { id: "progress", label: "\u{1F4CA} Progress" },
+          ].map((t) => (
+            <button key={t.id} onClick={() => setActiveTab(t.id)}
+              style={{ background: "none", border: "none", borderBottom: activeTab === t.id ? "2px solid #6366f1" : "2px solid transparent", color: activeTab === t.id ? "#e2e8f0" : "#64748b", padding: "12px 16px", fontSize: 12, fontWeight: activeTab === t.id ? 600 : 400, cursor: "pointer", fontFamily: "inherit", letterSpacing: "0.3px" }}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: 20 }}>
+
+        {activeTab === "plan" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            {weeks.map((w, wi) => {
+              const wDone = w.questions.filter((q) => q.done).length;
+              const wPct = Math.round((wDone / w.questions.length) * 100);
+              const isExp = expandedWeek === w.week;
+              return (
+                <div key={w.week} style={{ background: "#11131f", border: `1px solid ${isExp ? "#334155" : "#1e293b"}`, borderRadius: 10, overflow: "hidden" }}>
+                  <button onClick={() => setExpandedWeek(isExp ? null : w.week)}
+                    style={{ width: "100%", background: "none", border: "none", padding: "14px 16px", cursor: "pointer", textAlign: "left", fontFamily: "inherit", color: "#e2e8f0" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 32, height: 32, borderRadius: "50%", background: wPct === 100 ? "#059669" : "#1e293b", fontSize: 13, fontWeight: 700, color: wPct === 100 ? "#fff" : "#94a3b8", border: wPct === 100 ? "none" : "1px solid #334155" }}>
+                          {wPct === 100 ? "\u2713" : `W${w.week}`}
+                        </span>
+                        <div>
+                          <div style={{ fontWeight: 600, fontSize: 14 }}>{w.title}</div>
+                          <div style={{ fontSize: 11, color: "#64748b", marginTop: 2 }}>{w.focus}</div>
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                        <span style={{ fontSize: 11, color: wPct === 100 ? "#10b981" : "#f59e0b", fontWeight: 600 }}>{wDone}/{w.questions.length}</span>
+                        <span style={{ fontSize: 16, color: "#475569", transform: isExp ? "rotate(180deg)" : "none", transition: "transform 0.2s", display: "inline-block" }}>{"\u25BE"}</span>
+                      </div>
+                    </div>
+                    <div style={{ background: "#1e293b", borderRadius: 2, height: 3, marginTop: 10, overflow: "hidden" }}>
+                      <div style={{ width: `${wPct}%`, height: "100%", background: wPct === 100 ? "#10b981" : "#6366f1", transition: "width 0.4s" }} />
+                    </div>
+                  </button>
+                  {isExp && (
+                    <div style={{ padding: "0 16px 14px", borderTop: "1px solid #1e293b" }}>
+                      <div style={{ display: "flex", gap: 16, padding: "10px 0", fontSize: 11, color: "#64748b", borderBottom: "1px solid #1a1d2e", marginBottom: 8, flexWrap: "wrap" }}>
+                        <span>{"\u23F1\uFE0F"} DSA: <strong style={{ color: "#93c5fd" }}>{w.dsaHours}/day</strong></span>
+                        <span>{"\u{1F4DA}"} Other: <strong style={{ color: "#c4b5fd" }}>{w.otherHours}/day</strong></span>
+                        <span>{"\u{1F3AF}"} {w.otherFocus}</span>
+                      </div>
+                      {w.questions.map((q, qi) => (
+                        <div key={qi} onClick={() => toggleQuestion(wi, qi)}
+                          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 6px", borderRadius: 6, cursor: "pointer", opacity: q.done ? 0.55 : 1 }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                            <span style={{ width: 18, height: 18, borderRadius: 4, border: q.done ? "none" : "1.5px solid #475569", background: q.done ? "#10b981" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#fff", flexShrink: 0 }}>
+                              {q.done && "\u2713"}
+                            </span>
+                            <span style={{ fontSize: 13, textDecoration: q.done ? "line-through" : "none", color: q.done ? "#64748b" : "#e2e8f0" }}>{q.name}</span>
+                          </div>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                            <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: (CAT_COLORS[q.cat] || "#6366f1") + "18", color: CAT_COLORS[q.cat] || "#6366f1", fontWeight: 500 }}>{q.cat}</span>
+                            <span style={{ fontSize: 10, padding: "2px 7px", borderRadius: 4, background: DIFF_COLORS[q.diff].bg, color: DIFF_COLORS[q.diff].text, fontWeight: 600 }}>{q.diff}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {activeTab === "topics" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div style={{ background: "linear-gradient(135deg,#1e1b4b22,#0f172a)", border: "1px solid #312e81", borderRadius: 10, padding: "14px 18px", fontSize: 13, color: "#a5b4fc", lineHeight: 1.6 }}>
+              {"\u{1F4A1}"} <strong>Key insight:</strong> For Senior QA roles paying \u20B940L+, interviewers care more about your test architecture thinking and automation strategy than solving hard DP problems.
+            </div>
+            {QA_TOPICS.map((cat, ci) => (
+              <div key={ci} style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: 16 }}>
+                <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 600 }}>{cat.icon} {cat.category}</h3>
+                {cat.items.map((item, ii) => {
+                  const key = `${ci}-${ii}`;
+                  return (
+                    <div key={ii} onClick={() => toggleTopic(key)}
+                      style={{ display: "flex", alignItems: "flex-start", gap: 10, padding: "7px 4px", cursor: "pointer", borderRadius: 6 }}>
+                      <span style={{ width: 16, height: 16, borderRadius: 3, border: checkedTopics[key] ? "none" : "1.5px solid #475569", background: checkedTopics[key] ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, color: "#fff", flexShrink: 0, marginTop: 2 }}>
+                        {checkedTopics[key] && "\u2713"}
+                      </span>
+                      <span style={{ fontSize: 13, color: checkedTopics[key] ? "#64748b" : "#cbd5e1", textDecoration: checkedTopics[key] ? "line-through" : "none", lineHeight: 1.4 }}>{item}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {activeTab === "companies" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ background: "linear-gradient(135deg,#1e1b4b22,#0f172a)", border: "1px solid #312e81", borderRadius: 10, padding: "14px 18px", fontSize: 13, color: "#a5b4fc", lineHeight: 1.6 }}>
+              {"\u{1F4B0}"} <strong>Salary benchmarks</strong> for Senior QA / SDET roles in India (2025-26). Ranges vary by experience (5-10 yrs), location, and negotiation.
+            </div>
+            {TARGET_COMPANIES.map((tier, i) => (
+              <div key={i} style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: "16px 18px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 700 }}>{tier.tier}</h3>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: "#10b981" }}>{tier.salaryRange}</span>
+                </div>
+                <div style={{ fontSize: 13, color: "#94a3b8", marginBottom: 6 }}>{tier.companies}</div>
+                <div style={{ fontSize: 11, color: "#64748b" }}>
+                  Coding bar: <strong style={{ color: tier.codingBar === "High" ? "#ef4444" : tier.codingBar === "Medium-High" ? "#f59e0b" : "#10b981" }}>{tier.codingBar}</strong>
+                </div>
+              </div>
+            ))}
+            <div style={{ background: "#11131f", border: "1px solid #334155", borderRadius: 10, padding: "16px 18px" }}>
+              <h3 style={{ margin: "0 0 10px", fontSize: 15, fontWeight: 700 }}>{"\u{1F3AF}"} Interview Round Breakdown</h3>
+              <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.8 }}>
+                <strong style={{ color: "#60a5fa" }}>Round 1:</strong> DSA Coding (1-2 medium problems, 45-60 min)<br />
+                <strong style={{ color: "#a78bfa" }}>Round 2:</strong> Test Automation Design (framework architecture, tool choices)<br />
+                <strong style={{ color: "#f472b6" }}>Round 3:</strong> System Design (test infra for distributed systems)<br />
+                <strong style={{ color: "#fbbf24" }}>Round 4:</strong> QA Domain (testing strategies, quality metrics, processes)<br />
+                <strong style={{ color: "#34d399" }}>Round 5:</strong> Behavioral / Hiring Manager (leadership, culture fit)
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "progress" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: 18 }}>
+              <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 700 }}>Category Breakdown</h3>
+              {Object.entries(catStats).sort((a, b) => b[1].total - a[1].total).map(([cat, stat]) => {
+                const p = Math.round((stat.done / stat.total) * 100);
+                return (
+                  <div key={cat} style={{ marginBottom: 12 }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
+                      <span style={{ color: CAT_COLORS[cat] || "#94a3b8", fontWeight: 500 }}>{cat}</span>
+                      <span style={{ color: "#64748b" }}>{stat.done}/{stat.total} ({p}%)</span>
+                    </div>
+                    <div style={{ background: "#1e293b", borderRadius: 3, height: 6, overflow: "hidden" }}>
+                      <div style={{ width: `${p}%`, height: "100%", background: CAT_COLORS[cat] || "#6366f1", borderRadius: 3, transition: "width 0.4s" }} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: 18 }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 700 }}>{"\u{1F525}"} Priority Focus Areas</h3>
+              <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.8 }}>
+                {Object.entries(catStats).filter(([_, s]) => s.done / s.total < 0.5).sort((a, b) => a[1].done / a[1].total - b[1].done / b[1].total).slice(0, 5).map(([cat, stat]) => (
+                  <div key={cat} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0" }}>
+                    <span style={{ color: "#ef4444", fontSize: 10 }}>{"\u25CF"}</span>
+                    <span><strong style={{ color: CAT_COLORS[cat] }}>{cat}</strong> \u2014 {stat.done}/{stat.total} done, needs {stat.total - stat.done} more</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div style={{ background: "#11131f", border: "1px solid #1e293b", borderRadius: 10, padding: 18 }}>
+              <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 700 }}>{"\u{1F4C5}"} Daily Schedule Template</h3>
+              <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 2 }}>
+                <div><strong style={{ color: "#60a5fa" }}>Weekdays (1.5 hrs)</strong></div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 45 min \u2014 Solve 1-2 AlgoExpert questions</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 30 min \u2014 QA topic study (framework, system design)</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 15 min \u2014 Review yesterday's solved problems</div>
+                <div style={{ marginTop: 8 }}><strong style={{ color: "#a78bfa" }}>Weekends (2-3 hrs)</strong></div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 1 hr \u2014 Harder problems (DP, Graphs)</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 1 hr \u2014 System design practice</div>
+                <div style={{ paddingLeft: 12 }}>{"\u2022"} 30 min \u2014 Mock interview / behavioral prep</div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div style={{ textAlign: "center", padding: 20, fontSize: 11, color: "#334155" }}>
+        {"\u2705"} Progress auto-saved to browser \u2022 Built for Adi's 60-day interview prep
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
